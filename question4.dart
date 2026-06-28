@@ -25,26 +25,22 @@ abstract class Vehicle {
 
   Vehicle(this.brand, this.model, this.year);
 
-  // Abstract methods
+  // Abstract methods - child classes MUST implement these
   void start();
   void stop();
 
-  // Concrete method
+  // Concrete method - shared by all vehicles
   void displayInfo() {
-    // TODO: Display vehicle information
+    print("Vehicle Info: $year $brand $model");
   }
 
-  // Add a method to calculate vehicle age (current year - vehicle year)
+  // Calculate how old the vehicle is
   int calculateAge() {
-    // TODO: Calculate and return vehicle age
-    return 0;
+    return DateTime.now().year - year;
   }
 }
 
-// 2. Concrete Classes:
-//    - Car extends Vehicle
-//      - Additional property: int numberOfDoors
-//      - Override start() and stop() methods
+// 2. Car class - extends Vehicle (inherits everything from Vehicle)
 class Car extends Vehicle {
   int numberOfDoors;
 
@@ -53,23 +49,21 @@ class Car extends Vehicle {
 
   @override
   void start() {
-    // TODO: Implement car start method
+    print("Starting the car engine...");
   }
 
   @override
   void stop() {
-    // TODO: Implement car stop method
+    print("Stopping the car engine...");
   }
 
   @override
   void displayInfo() {
-    // TODO: Override to show car-specific info as shown in expected output
+    print("Vehicle Info: $year $brand $model ($numberOfDoors doors)");
   }
 }
 
-//    - Motorcycle extends Vehicle
-//      - Additional property: bool hasWindshield
-//      - Override start() and stop() methods
+// Motorcycle class - extends Vehicle
 class Motorcycle extends Vehicle {
   bool hasWindshield;
 
@@ -78,25 +72,36 @@ class Motorcycle extends Vehicle {
 
   @override
   void start() {
-    // TODO: Implement motorcycle start method
+    print("Starting the motorcycle engine...");
   }
 
   @override
   void stop() {
-    // TODO: Implement motorcycle stop method
+    print("Stopping the motorcycle engine...");
   }
 
   @override
   void displayInfo() {
-    // TODO: Override to show motorcycle-specific info as shown in expected output
+    print("Vehicle Info: $year $brand $model (Has windshield: $hasWindshield)");
   }
 }
 
 void main() {
-  // 3. Create a list of vehicles and demonstrate polymorphism by calling start(), stop(), and displayInfo() on each vehicle
-  // TODO: Create a list containing one Car and one Motorcycle
+  // 3. Create a list of vehicles
+  List<Vehicle> vehicles = [
+    Car("Toyota", "Camry", 2020, 4),
+    Motorcycle("Honda", "CBR", 2021, true),
+  ];
 
-  // TODO: Loop through the list and call displayInfo(), start(), and stop()
+  // Loop through and call methods on each vehicle
+  for (Vehicle v in vehicles) {
+    v.displayInfo();
+    v.start();
+    v.stop();
+    print(""); // empty line between vehicles
+  }
 
-  // TODO: Print the age of each vehicle using calculateAge()
+  // Print age of each vehicle
+  print("Car age: ${vehicles[0].calculateAge()} years");
+  print("Motorcycle age: ${vehicles[1].calculateAge()} years");
 }
